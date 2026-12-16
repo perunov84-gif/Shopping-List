@@ -137,16 +137,3 @@ jobs:
             * `shopping-list-gplay.apk` — для Google Play (AdMob, Google Play Billing)
           files: dist/*.apk
           make_latest: true
-
-      - name: Push logs to ci-logs branch
-        if: always()
-        run: |
-          cd /tmp/ci
-          git init -q
-          git checkout -q -b ci-logs
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "${{ github.sha }} run ${{ github.run_number }} ${{ job.status }}" > STATUS.txt
-          git add -A
-          git commit -qm "logs for ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" ci-logs:ci-logs-${{ github.ref_name == 'main' && 'main' || 'feat' }}

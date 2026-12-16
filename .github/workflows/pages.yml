@@ -34,7 +34,4 @@ jobs:
           sleep 60
           curl -s -o /dev/null -w "root %{http_code}\n" https://perunov84-gif.github.io/Shopping-List/ > live.txt
           curl -s -o /dev/null -w "share %{http_code}\n" https://perunov84-gif.github.io/Shopping-List/s/ >> live.txt
-          git init -q && git checkout -q -b logs
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A && git commit -qm "pages check" && git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" logs:ci-logs-pages
+          cat live.txt

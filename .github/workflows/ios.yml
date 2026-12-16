@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ios-${{ github.ref }}
@@ -31,13 +31,3 @@ jobs:
           mkdir -p /tmp/ci
           flutter pub get
           flutter build ios --release --no-codesign --dart-define=STORE=gplay 2>&1 | tee /tmp/ci/build_ios.log
-      - name: Push logs
-        if: always()
-        run: |
-          cd /tmp/ci
-          git init -q && git checkout -q -b logs
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          echo "${{ github.sha }} run ${{ github.run_number }} ${{ job.status }}" > STATUS.txt
-          git add -A && git commit -qm "ios logs ${{ github.sha }}"
-          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" logs:ci-logs-ios
